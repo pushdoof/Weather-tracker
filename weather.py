@@ -73,6 +73,20 @@ def get_current_weather(lat, lon):
     response = requests.get(url, params=params)
     return response.json()
 
+def send_discord_alert(message):
+    if not DISCORD_WEBHOOK_URL:
+        print("No Discord webhook configured.")
+        return
+
+    response = requests.post(
+        DISCORD_WEBHOOK_URL,
+        json={"content": message}
+    )
+
+    if response.status_code == 204:
+        print("Discord alert sent.")
+    else:
+        print(f"Discord alert failed: {response.status_code}")
 current_data = get_current_weather(LATITUDE, LONGITUDE)
 current_temp = current_data["current"]["temperature_2m"]
 current_time = current_data["current"]["time"]
