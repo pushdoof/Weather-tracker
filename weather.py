@@ -1,8 +1,4 @@
 import os
-os.environ['MPLBACKEND'] = 'Agg'
-import matplotlib
-import matplotlib.pyplot as plt
-import matplotlib.dates as mdates
 import csv
 import requests
 import pandas as pd
