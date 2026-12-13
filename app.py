@@ -9,6 +9,7 @@ st.set_page_config(
 
 st.title("My City Temperature Dashboard")
 df = pd.read_csv("daily_log.csv", skipinitialspace=True)
+df = df.dropna(subset=["temp_f"]).copy()
 df["datetime"] = pd.to_datetime(df["time"])
 df = df.sort_values("datetime")
 
