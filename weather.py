@@ -1,8 +1,13 @@
 import os
+os.environ['MPLBACKEND'] = 'Agg'
+import matplotlib
+import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
 import csv
 import requests
 import pandas as pd
 from datetime import date, datetime, timezone
+import plotly.graph_objects as go
 
 # My camping location
 LATITUDE = 37.8651
@@ -138,3 +143,40 @@ append_daily_log([
     for row in forecast_df.to_dict(orient="records")
 ])
 print("\nData saved to historical_weather.csv, forecast_weather.csv, and daily_log.csv.")
+
+def generate_dashboard(df):
+    df["datetime"] = pd.to_datetime(df["time"])
+    df = df.sort_values("datetime")
+
+    max_idx = df["temp_f"].idxmax()
+    min_idx = df["temp_f"].idxmin()
+
+    fig = go.Figure()
+
+    fig.add_scatter(
+        x=df["datetime"], y=df["temp_f"],
+        mode="lines+markers", name="Temp (F)"
+    )
+    fig.add_scatter(
+        x=[df.loc[max_idx, "datetime"]],
+        y=[df.loc[max_idx, "temp_f"]],
+        mode="markers+text",
+        marker=dict(color="red", size=14, symbol="star"),
+        text=[f"Max: {round(df.loc[max_idx, 'temp_f'], 1)}F"],
+        textposition="top right", name="Max"
+    )
+    fig.add_scatter(
+        x=[df.loc[min_idx, "datetime"]],
+        y=[df.loc[min_idx, "temp_f"]],
+        mode="markers+text",
+        marker=dict(color="royalblue", size=14, symbol="star"),
+        text=[f"Min: {round(df.loc[min_idx, 'temp_f'], 1)}F"],
+        textposition="bottom right", name="Min"
+    )
+
+    fig.write_html("dashboard.html", include_plotlyjs="cdn")
+    print("Dashboard saved to dashboard.html")
+
+
+dashboard_df = pd.read_csv("daily_log.csv", skipinitialspace=True)
+generate_dashboard(dashboard_df)
