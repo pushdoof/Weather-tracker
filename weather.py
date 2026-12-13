@@ -9,6 +9,9 @@ import plotly.graph_objects as go
 LATITUDE = 37.8651
 LONGITUDE = -119.5383
 LOCATION_NAME = "Yosemite National Park"
+HOT_THRESHOLD = 80
+COLD_THRESHOLD = 45
+DISCORD_WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK_URL", "")
 
 # Camping month and day range
 CAMP_MONTH = 8
