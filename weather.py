@@ -79,6 +79,14 @@ current_time = current_data["current"]["time"]
 temp_c = current_temp
 temp_f = round(temp_c * 9/5 + 32, 1)
 
+if temp_f > HOT_THRESHOLD:
+    send_discord_alert(
+        f"Heat alert! {temp_f:.1f}F — above your {HOT_THRESHOLD}F threshold."
+    )
+elif temp_f < COLD_THRESHOLD:
+    send_discord_alert(
+        f"Cold alert! {temp_f:.1f}F — below your {COLD_THRESHOLD}F threshold."
+    )
 
 
 append_daily_log([{
